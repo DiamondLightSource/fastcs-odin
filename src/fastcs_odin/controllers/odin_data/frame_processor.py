@@ -175,6 +175,13 @@ class FrameProcessorPluginController(OdinSubController):
     """Controller for a plugin in a frameProcessor application."""
 
     async def initialise(self):
+        def __dataset_parameter(param: OdinParameter):
+            return "dataset" in param.path
+
+        dataset_parameters, self.parameters = partition(
+            self.parameters, __dataset_parameter
+        )
+
         for parameter in self.parameters:
             # Remove plugin name included in controller base path
             parameter.set_path(parameter.path[1:])
@@ -197,26 +204,20 @@ class FrameProcessorPluginController(OdinSubController):
         plugin_name = self.path[-1].lower()
         await self._create_commands([plugin_name])
 
-        await self._create_dataset_controllers()
+        await self._create_dataset_controllers(dataset_parameters)
 
-    async def _create_dataset_controllers(self):
-        if any("dataset" in p.path for p in self.parameters):
-
-            def __dataset_parameter(param: OdinParameter):
-                return "dataset" in param.path
-
-            dataset_parameters, self.parameters = partition(
-                self.parameters, __dataset_parameter
+    async def _create_dataset_controllers(
+        self, dataset_parameters: list[OdinParameter]
+    ):
+        if dataset_parameters:
+            dataset_controller = FrameProcessorDatasetController(
+                self.connection,
+                dataset_parameters,
+                f"{self._api_prefix}",
+                self._ios,
             )
-            if dataset_parameters:
-                dataset_controller = FrameProcessorDatasetController(
-                    self.connection,
-                    dataset_parameters,
-                    f"{self._api_prefix}",
-                    self._ios,
-                )
-                self.add_sub_controller("DS", dataset_controller)
-                await dataset_controller.initialise()
+            self.add_sub_controller("DS", dataset_controller)
+            await dataset_controller.initialise()
 
 
 class FrameProcessorDatasetController(OdinSubController):
