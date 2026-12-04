@@ -19,6 +19,7 @@ from fastcs_odin.controllers.odin_controller import (
 from fastcs_odin.controllers.odin_data.frame_processor import (
     FrameProcessorAdapterController,
     FrameProcessorController,
+    FrameProcessorDatasetController,
     FrameProcessorPluginController,
 )
 from fastcs_odin.controllers.odin_data.frame_receiver import (
@@ -329,6 +330,41 @@ async def test_fp_create_plugin_sub_controllers(mocker: MockerFixture):
             ]
         case _:
             pytest.fail("Sub controllers not as expected")
+
+
+@pytest.mark.asyncio
+async def test_create_dataset_controllers(mocker: MockerFixture):
+    test_dataset_parameters = [
+        OdinParameter(
+            uri=["config", "hdf", "dataset", "compressed_size", "datatype"],
+            metadata=OdinParameterMetadata(value="uint32", writeable=True, type="str"),
+            _path=["hdf", "dataset", "compressed_size", "datatype"],
+        ),
+        OdinParameter(
+            uri=["config", "hdf", "dataset", "compressed_size", "compression"],
+            metadata=OdinParameterMetadata(value="none", writeable=True, type="str"),
+            _path=["hdf", "dataset", "compressed_size", "compression"],
+        ),
+        OdinParameter(
+            uri=["config", "hdf", "dataset", "compressed_size", "blosc_compressor"],
+            metadata=OdinParameterMetadata(value=0, writeable=True, type="int"),
+            _path=["hdf", "dataset", "compressed_size", "blosc_compressor"],
+        ),
+    ]
+    mock_connection = mocker.AsyncMock()
+    controller = FrameProcessorPluginController(mock_connection, [], "api/0.1", [])
+
+    await controller._create_dataset_controllers(test_dataset_parameters)
+
+    ds_sub_controller = controller.sub_controllers["DS"]
+
+    assert isinstance(ds_sub_controller, FrameProcessorDatasetController)
+
+    assert [attribute.name for attribute in ds_sub_controller.attributes.values()] == [
+        "compressed_size_datatype",
+        "compressed_size_compression",
+        "compressed_size_blosc_compressor",
+    ]
 
 
 @pytest.mark.asyncio
