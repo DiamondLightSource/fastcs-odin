@@ -816,7 +816,7 @@ wheels = [
 
 [[package]]
 name = "fastcs"
-version = "0.14.5"
+version = "0.14.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aioserial" },
@@ -830,9 +830,9 @@ dependencies = [
     { name = "ruamel-yaml" },
     { name = "stdio-socket" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d2/c2/dbda80166badfa47b36cd19dbb8b83d533237a15d48cf6e38db25ad14745/fastcs-0.14.5.tar.gz", hash = "sha256:91bf761c5cb0febb0e31d55c76d9e9b5c48b487eeff5b89b3c720eb2bd12e433", size = 424645, upload-time = "2026-11-24T12:13:13.35Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/28/e1/628c8ba294f41ca8e901538c19a06b370719f5ee0a15a17191915f80aa22/fastcs-0.14.6.tar.gz", hash = "sha256:a55568aab28115d70ecc16bbed93beefbd7370cbebbe5ac8c2c66ec2bd0290d1", size = 424699, upload-time = "2026-12-08T15:23:26.774Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f7/63/ffd14848a6ffc8c19b59a666e9032ef9655717332431661bfcb094af5fb9/fastcs-0.14.5-py3-none-any.whl", hash = "sha256:8835d3cf2cf211519b765f8c7526c8d81f8d811c0c53bf505c55a3415e7f6384", size = 98116, upload-time = "2026-11-24T12:13:12.208Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/5c/a31e1ff224a09e0c0dd3c01e3155c7949689e89e9f82e3fbb0a824b1ff62/fastcs-0.14.6-py3-none-any.whl", hash = "sha256:ebe3c10d76bc8811b5ed69c43ef494a4cf0a5ad3762e6854e5e05af001da0e56", size = 98123, upload-time = "2026-12-08T15:23:25.769Z" },
 ]
 
 [package.optional-dependencies]
@@ -882,7 +882,7 @@ odin = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp" },
-    { name = "fastcs", extras = ["epicsca", "epicspva"], specifier = "==0.14.5" },
+    { name = "fastcs", extras = ["epicsca", "epicspva"], specifier = "==0.14.6" },
     { name = "h5py" },
 ]
 
@@ -3135,14 +3135,14 @@ wheels = [
 
 [[package]]
 name = "stdio-socket"
-version = "1.4.0"
+version = "1.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4a/7b/ea34ec394e3ca4b60de1538f2e80ec1e1f8c1acdc4cde61c30debf953298/stdio_socket-1.4.0.tar.gz", hash = "sha256:a7c0735624365031dbe1df9d23f38331261b1bda40c2f40916f42f70cb4e7a21", size = 74805, upload-time = "2026-01-14T08:45:44.484Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3a/68/edb212723578a4227aa3ca4a3db61e385e590461ec7071ecd32c46e568e6/stdio_socket-1.4.1.tar.gz", hash = "sha256:700c0c10e0165052b846ca3972dfcfefb38333411ead71e410c980a893bf5ae5", size = 75945, upload-time = "2026-06-16T10:17:09.274Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/16/dec7ff35833eef742791aa48fee09a6873689dd9a0e72a11195167ce06aa/stdio_socket-1.4.0-py3-none-any.whl", hash = "sha256:8443cac5f742dfe97580b46c3948535202acf1daa0165bea190370402733de30", size = 16307, upload-time = "2026-01-14T08:45:43.505Z" },
+    { url = "https://files.pythonhosted.org/packages/28/8a/00b24992a38a987912a460e18958d1637369aa8b32b75badedd447aa8431/stdio_socket-1.4.1-py3-none-any.whl", hash = "sha256:e8797c5e5884b1bbfddf63c655a1e323549b6c3ffde0f4ccd374b73288e9ffcf", size = 16492, upload-time = "2026-06-16T10:17:08.35Z" },
 ]
 
 [[package]]
